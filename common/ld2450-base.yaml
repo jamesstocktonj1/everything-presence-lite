@@ -1326,15 +1326,9 @@ text:
 uart:
   id: uart_bus
   tx_pin: 
-    number: GPIO17
-    mode:
-      input: true
-      pullup: true
-  rx_pin: 
     number: GPIO16
-    mode:
-      input: true
-      pullup: true
+  rx_pin: 
+    number: GPIO17
   baud_rate: 256000
   parity: NONE
   stop_bits: 1

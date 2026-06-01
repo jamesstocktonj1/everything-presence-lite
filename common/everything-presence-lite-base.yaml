@@ -23,11 +23,9 @@ esphome:
           }
 
 esp32:
-  board: esp32dev
+  board: esp32-c6-devkitm-1
   framework:
     type: esp-idf
-    advanced:
-      sram1_as_iram: true
 
 # Enable logging
 logger:
@@ -81,22 +79,22 @@ ota:
 
 http_request:
 
-wifi:
+# wifi:
 
-improv_serial:
+# improv_serial:
 
-i2c:
--  id: bus_a
-   sda: 21
-   scl: 22
-   scan: true
+# i2c:
+# -  id: bus_a
+#    sda: 21
+#    scl: 22
+#    scan: true
 
 light:
   - platform: status_led
     name: ESP32 LED
     id: esp32_led
-    pin: GPIO14
-    internal: False
+    pin: GPIO15
+    internal: True
     restore_mode: ALWAYS_OFF
     entity_category: config
 
@@ -115,24 +113,24 @@ number:
     initial_value: 0
     icon: "mdi:brightness-5"
     entity_category: config
-    on_value:
-      - lambda: 'id(illuminance_sensor).update();'
+    # on_value:
+    #   - lambda: '0;'
 
-sensor:
-  - platform: bh1750
-    name: Illuminance
-    id: illuminance_sensor
-    i2c_id: bus_a
-    address: 0x23
-    update_interval: ${illuminance_update_interval}
-    accuracy_decimals: 0
-    filters:
-      - lambda: "return x + id(illuminance_offset_ui).state;"
-      - or:
-        - delta: 5%
-        - delta: 5
-      - clamp:
-          min_value: 0
+# sensor:
+#   - platform: bh1750
+#     name: Illuminance
+#     id: illuminance_sensor
+#     i2c_id: bus_a
+#     address: 0x23
+#     update_interval: ${illuminance_update_interval}
+#     accuracy_decimals: 0
+#     filters:
+#       - lambda: "return x + id(illuminance_offset_ui).state;"
+#       - or:
+#         - delta: 5%
+#         - delta: 5
+#       - clamp:
+#           min_value: 0
 
 binary_sensor:
   - platform: gpio
